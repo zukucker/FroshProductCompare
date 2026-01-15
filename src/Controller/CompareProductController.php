@@ -10,19 +10,31 @@ use Shopware\Storefront\Controller\StorefrontController;
 use Shopware\Storefront\Page\GenericPageLoaderInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 
 #[Route(defaults: ['_routeScope' => ['storefront']])]
 class CompareProductController extends StorefrontController
 {
     public function __construct(
         private readonly CompareProductPageLoader $compareProductPageLoader,
-        private readonly GenericPageLoaderInterface $genericPageLoader
+        private readonly GenericPageLoaderInterface $genericPageLoader,
+        private readonly SystemConfigService $systemConfigService
     ) {}
 
     #[Route(path: '/compare', name: 'frontend.compare.page', options: ['seo' => false], defaults: ['_httpCache' => false], methods: ['GET'])]
     public function comparePage(Request $request, SalesChannelContext $context): Response
     {
+        $isActive = $this->systemConfigService->getBool(
+            'FroshProductCompare.config.isActive',
+            $context->getSalesChannel()->getId()
+        );
+
+        if (!$isActive) {
+            throw new NotFoundHttpException();
+        }
+
         $page = $this->genericPageLoader->load($request, $context);
 
         return $this->renderStorefront('@FroshProductCompare/storefront/page/compare.html.twig', compact('page'));
@@ -31,6 +43,14 @@ class CompareProductController extends StorefrontController
     #[Route(path: '/compare/content', name: 'frontend.compare.content', options: ['seo' => false], defaults: ['_httpCache' => false, 'XmlHttpRequest' => true], methods: ['POST'])]
     public function comparePageContent(Request $request, SalesChannelContext $context): Response
     {
+        $isActive = $this->systemConfigService->getBool(
+            'FroshProductCompare.config.isActive',
+            $context->getSalesChannel()->getId()
+        );
+
+        if (!$isActive) {
+            throw new NotFoundHttpException();
+        }
         $productIds = $request->get('productIds', []);
 
         if (!\is_array($productIds)) {
@@ -45,6 +65,14 @@ class CompareProductController extends StorefrontController
     #[Route(path: '/compare/offcanvas', name: 'frontend.compare.offcanvas', options: ['seo' => false], defaults: ['_httpCache' => false, 'XmlHttpRequest' => true], methods: ['POST'])]
     public function offcanvas(Request $request, SalesChannelContext $context): Response
     {
+        $isActive = $this->systemConfigService->getBool(
+            'FroshProductCompare.config.isActive',
+            $context->getSalesChannel()->getId()
+        );
+
+        if (!$isActive) {
+            throw new NotFoundHttpException();
+        }
         $productIds = $request->get('productIds', []);
 
         if (!\is_array($productIds)) {
