@@ -38,6 +38,7 @@
         <service id="Frosh\FroshProductCompare\Subscriber\FroshCrossSellingProductListingSubscriber">
             <argument type="service" id="Frosh\FroshProductCompare\Page\CompareProductPageLoader"/>
             <argument type="service" id="Shopware\Core\Content\Product\Cart\ProductGateway"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 
