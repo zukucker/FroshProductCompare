@@ -6,6 +6,13 @@
         <title lang="de-DE">Produktvergleichskonfiguration</title>
 
         <input-field type="bool">
+            <name>isActive</name>
+            <label>Active</label>
+            <label lang="de-DE">Aktiv</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
             <name>showIconOnly</name>
             <label>Add to compare with icon only</label>
             <label lang="de-DE">Hinzufügen, um nur mit dem Symbol zu vergleichen</label>
