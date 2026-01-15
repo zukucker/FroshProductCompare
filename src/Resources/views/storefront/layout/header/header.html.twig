@@ -3,7 +3,9 @@
 {% block layout_header_search_toggle %}
     {{ parent() }}
 
-    {% if config('FroshProductCompare.config.showInHeader') %}
+
+    {% set fpc = config('FroshProductCompare.config') %}
+    {% if fpc.isActive && fpc.showInHeader %}
         {% block frosh_product_compare_widget_button %}
             <div class="col-auto">
                 {% sw_include '@Storefront/storefront/component/compare/compare-float.html.twig' with {

@@ -3,7 +3,8 @@
 {% block component_product_box_action_buy %}
     {{ parent() }}
 
-    {% if activeRoute != 'frontend.compare.content' %}
+    {% set fpcActive = config('FroshProductCompare.config.isActive') %}
+    {% if activeRoute != 'frontend.compare.content' && fpcActive %}
         {% block component_product_box_action_add_to_compare_button %}
             {% sw_include '@Storefront/storefront/component/product/card/compare-button.html.twig' %}
         {% endblock %}
@@ -13,7 +14,8 @@
 {% block component_product_box_action_detail %}
     {{ parent() }}
 
-    {% if activeRoute != 'frontend.compare.content' %}
+    {% set fpcActive = config('FroshProductCompare.config.isActive') %}
+    {% if activeRoute != 'frontend.compare.content' && fpcActive %}
         {% block component_product_box_action_detail_add_to_compare_button %}
             {% sw_include '@Storefront/storefront/component/product/card/compare-button.html.twig' %}
         {% endblock %}

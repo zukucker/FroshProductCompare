@@ -4,6 +4,9 @@
     {{ parent() }}
 
     {% block frosh_product_compare_float_button_container %}
-        {% sw_include '@Storefront/storefront/component/compare/compare-float.html.twig' %}
+        {% set fpcActive = config('FroshProductCompare.config.isActive') %}
+        {% if fpcActive %}
+            {% sw_include '@Storefront/storefront/component/compare/compare-float.html.twig' %}
+        {% endif %}
     {% endblock %}
 {% endblock %}
